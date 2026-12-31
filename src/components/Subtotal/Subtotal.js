@@ -1,17 +1,17 @@
 import React from "react";
 import "./Subtotal.css";
-import CurrencyFormat from "react-currency-format";
+import { NumericFormat } from "react-number-format";
 import { useStateValue } from "../../State/StateProvider";
 import { getBasketTotal } from "../../State/reducer";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Subtotal = () => {
-  const history = useHistory()
-  const [{basket, user}, dispatch] = useStateValue();
+  const navigate = useNavigate()
+  const [{basket, user}] = useStateValue();
 
   return (
     <div className="subtotal">
-      <CurrencyFormat 
+      <NumericFormat 
         renderText={(value) => (
           <>
             <p>
@@ -23,6 +23,7 @@ const Subtotal = () => {
           </>
         )}
         decimalScale={2}
+        fixedDecimalScale={true}
         value={getBasketTotal(basket)} //part of the homework 
         displayType={"text"}
         thousandSeparator={true}
@@ -30,8 +31,8 @@ const Subtotal = () => {
       />
       {
         user ? 
-        <button onClick={() => history.push('/payment')}>Proceed to Checkout</button> :
-        <button onClick={() => history.push('/login')}>Proceed to Checkout</button> 
+        <button onClick={() => navigate('/payment')}>Proceed to Checkout</button> :
+        <button onClick={() => navigate('/login')}>Proceed to Checkout</button> 
       }
     </div>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import './Footer.css'
-import VerticalAlignTopIcon from '@material-ui/icons/VerticalAlignTop';
+import VerticalAlignTopIcon from '@mui/icons-material/VerticalAlignTop';
 
 
 const Footer = () => {

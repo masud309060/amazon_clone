@@ -1,7 +1,7 @@
 import React from 'react';
 import './Order.css'
 import CheckoutProduct from "../CheckoutProduct/CheckoutProduct";
-import CurrencyFormat from "react-currency-format";
+import { NumericFormat } from "react-number-format";
 import { getBasketTotal } from "../../State/reducer";
 
 const Order = ({order}) => {
@@ -40,7 +40,7 @@ const Order = ({order}) => {
       </div>
 
       <div className="order__total">
-      <CurrencyFormat 
+      <NumericFormat 
                     renderText={(value) => (
                       <>
                         <h3>
@@ -49,6 +49,7 @@ const Order = ({order}) => {
                       </>
                     )}
                     decimalScale={2}
+                    fixedDecimalScale={true}
                     value={getBasketTotal(order?.basket)}
                     displayType={"text"}
                     thousandSeparator={true}

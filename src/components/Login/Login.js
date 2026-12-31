@@ -1,21 +1,21 @@
 import React, { useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../firebase";
 import "./Login.css";
 
 const Login = () => {
-  const history = useHistory()
+  const navigate = useNavigate()
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const singIn = (e) => {
     e.preventDefault()
     // some fancy firebase sing in shittt.... 
-    auth
-      .signInWithEmailAndPassword(email, password)
+    signInWithEmailAndPassword(auth, email, password)
     .then((user) => {
       if(user) {
-        history.push('/')
+        navigate('/')
       }
     })
     .catch((error) => {
@@ -26,12 +26,11 @@ const Login = () => {
   const register = (e) => {
     e.preventDefault();
     // some fancy firebase register shittt..... 
-    auth
-      .createUserWithEmailAndPassword(email, password)
-      .then((auth) => {
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((authUser) => {
         // it successfully created a new user with email and password 
-        if(auth) {
-          history.push('/')
+        if(authUser) {
+          navigate('/')
         }
       })
       .catch((error) => {

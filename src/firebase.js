@@ -1,5 +1,6 @@
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional 
-import firebase from 'firebase'
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBcbtYGxL-a_HPZvdylJYSzypYFGb8khNM",
@@ -11,7 +12,7 @@ const firebaseConfig = {
   measurementId: "G-95YPD749XX"
 };
 
-const firebaseApp = firebase.initializeApp(firebaseConfig);
+const firebaseApp = initializeApp(firebaseConfig);
 
-export const db = firebaseApp.firestore();
-export const auth = firebase.auth();
+export const db = getFirestore(firebaseApp);
+export const auth = getAuth(firebaseApp);

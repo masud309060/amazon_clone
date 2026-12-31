@@ -1,9 +1,10 @@
 import React from 'react';
 import './Header.css'
-import SearchIcon from '@material-ui/icons/Search';
-import ShoppingBasketIcon from '@material-ui/icons/ShoppingBasket';
+import SearchIcon from '@mui/icons-material/Search';
+import ShoppingBasketIcon from '@mui/icons-material/ShoppingBasket';
 import { Link } from 'react-router-dom';
 import { useStateValue } from '../../State/StateProvider';
+import { signOut } from 'firebase/auth';
 import { auth } from '../../firebase';
 
 const Header = () => {
@@ -11,7 +12,7 @@ const Header = () => {
 
   const handleAuthentication = () => {
     if (state.user) {
-      auth.signOut()
+      signOut(auth)
     }
   }
 
@@ -27,7 +28,7 @@ const Header = () => {
       </div>
 
       <div className="header__nav">
-        <Link to={ !state.user && "/login" }>
+        <Link to={!state.user ? "/login" : "/"}>
           <div className="header__option">
             <span className="header__optionLine1">
               Hello, {!state?.user ? 'Guest': state.user?.email} 

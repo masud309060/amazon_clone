@@ -15,8 +15,9 @@ const Orders = () => {
     if(user){
       axios.get(`/order/details?email=${user.email}`)
       .then(res => setOrderData(res.data))
+      .catch(err => console.error(err))
     }
-  },[]) 
+  },[user]) 
 
   // const date = orderData?.created;
   // const d = new Date(date);

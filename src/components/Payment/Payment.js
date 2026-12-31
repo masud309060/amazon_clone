@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useHistory } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useStateValue } from '../../State/StateProvider';
 import CheckoutProduct from '../CheckoutProduct/CheckoutProduct';
 import './Payment.css'
-import CurrencyFormat from "react-currency-format";
+import { NumericFormat } from "react-number-format";
 import {CardElement, useElements, useStripe} from '@stripe/react-stripe-js'; 
 import { getBasketTotal } from '../../State/reducer';
 import axios from '../../axios';
 
 
 const Payment = () => {
-  const history = useHistory()
+  const navigate = useNavigate()
   const [{basket, user}, dispatch] = useStateValue()
   const stripe = useStripe()
   const elements = useElements()
@@ -19,57 +19,80 @@ const Payment = () => {
   const [processing, setProcessing] = useState(false)
   const [error, setError] = useState(null)
   const [disabled, setDisabled] = useState(true) 
-  const [clientSecret, setClientSecret] = useState(true) 
+  const [clientSecret, setClientSecret] = useState('') 
 
 
   useEffect(() => {
-    const getClientSecret = async () => {
-      const response = await axios({
-        method: 'POST',
-        // stripe expects the total in a currencies subunits 
-        url: `/payments/create?total=${(getBasketTotal(basket) * 100).toFixed()}`
-      })
-      setClientSecret(response.data.clientSecret)
+    const total = Math.round(getBasketTotal(basket) * 100);
+    if (!basket.length || total <= 0) {
+      setClientSecret('');
+      return;
     }
 
-    getClientSecret()
-  },[basket])
+    const getClientSecret = async () => {
+      try {
+        const response = await axios({
+          method: 'POST',
+          // stripe expects the total in a currencies subunits 
+          url: `/payments/create?total=${total}`
+        });
+        setClientSecret(response.data.clientSecret);
+      } catch (err) {
+        setError(err.response?.data?.error || err.message);
+      }
+    };
 
-  console.log('The secret is >>> ', clientSecret)
+    getClientSecret();
+  }, [basket]);
 
   const handleSubmit = async (event) => {
     // do all the fancy stripe struff ... 
     event.preventDefault();
-    setProcessing(true)
+    if (!stripe || !elements || !clientSecret) {
+      return;
+    }
+    setProcessing(true);
 
-    const payload = await stripe.confirmCardPayment(clientSecret, {
+    const { paymentIntent, error: stripeError } = await stripe.confirmCardPayment(clientSecret, {
       payment_method: {
         card: elements.getElement(CardElement)
       }
-    }).then(({ paymentIntent }) => {  // destructuring==> response 
-      // paymentIntent = payment confirmation 
+    });
 
-      const orderDetails = {email: user?.email,uid: user.uid, paymentIntentId: paymentIntent.id, basket: basket, amount: paymentIntent.amount, created: paymentIntent.created };
+    if (stripeError) {
+      setError(stripeError.message);
+      setProcessing(false);
+      return;
+    }
 
-      axios({
-        url: "/order/details",
-        method: 'post',
-        data: orderDetails
-      }).then(res => {
-        setSucceeded(true)
-        setError(null)
-        setProcessing(false)
+    const orderDetails = {
+      email: user?.email,
+      uid: user?.uid,
+      paymentIntentId: paymentIntent.id,
+      basket: basket,
+      amount: paymentIntent.amount,
+      created: paymentIntent.created
+    };
 
-        dispatch({
-          type: 'EMPTY_BASKET'
-        })
+    axios({
+      url: "/order/details",
+      method: 'post',
+      data: orderDetails
+    }).then(() => {
+      setSucceeded(true);
+      setError(null);
+      setProcessing(false);
 
-        history.replace('/orders')
-      })
-      .catch(error => alert(error)) // if any error happen in post order 
+      dispatch({
+        type: 'EMPTY_BASKET'
+      });
 
+      navigate('/orders', { replace: true });
     })
-
+    .catch((err) => {
+      setError(err.message);
+      setProcessing(false);
+    });
   }
 
   const handleChange = event => {
@@ -129,7 +152,7 @@ const Payment = () => {
               <form onSubmit={handleSubmit}>
                 <CardElement onChange={handleChange} /> 
                 <div className="payment__currencyContainer">
-                  <CurrencyFormat 
+                  <NumericFormat 
                     renderText={(value) => (
                       <>
                         <h3>
@@ -138,6 +161,7 @@ const Payment = () => {
                       </>
                     )}
                     decimalScale={2}
+                    fixedDecimalScale={true}
                     value={getBasketTotal(basket)}
                     displayType={"text"}
                     thousandSeparator={true}
