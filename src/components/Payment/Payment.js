@@ -120,16 +120,22 @@ const Payment = () => {
             <h2>Review items and delivery</h2>
           </div>
           <div className="payment__items">
-            {basket.map((item, i) => (
-              <CheckoutProduct
-                id={item.id}
-                title={item.title}
-                price={item.price}
-                rating={item.rating}
-                image={item.image}
-                key={`${item.id}-${i}`}
-              />
-            ))}
+            {basket.length === 0 ? (
+              <p>
+                Your basket is empty. <Link to="/">Go back to shopping</Link>.
+              </p>
+            ) : (
+              basket.map((item, i) => (
+                <CheckoutProduct
+                  id={item.id}
+                  title={item.title}
+                  price={item.price}
+                  rating={item.rating}
+                  image={item.image}
+                  key={`${item.id}-${i}`}
+                />
+              ))
+            )}
           </div>
         </section>
 
