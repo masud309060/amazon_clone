@@ -36,11 +36,41 @@ const Header = () => {
       </a>
 
       <Link to="/" className="header__logoLink" aria-label="Amazon Clone Home">
-        <img
+        <svg
           className="header__logo"
-          src="https://www.mabaya.com/wp-content/uploads/2019/10/amazon_PNG25.png"
-          alt="Amazon"
-        />
+          viewBox="0 0 120 38"
+          width="100"
+          height="32"
+          role="img"
+          aria-label="Amazon"
+        >
+          <text
+            x="6"
+            y="24"
+            fill="#ffffff"
+            fontFamily="Arial, Helvetica, sans-serif"
+            fontSize="24"
+            fontWeight="700"
+            letterSpacing="-0.5"
+          >
+            amazon
+          </text>
+          <path
+            d="M16 29 C38 37, 72 37, 94 28"
+            fill="none"
+            stroke="#ff9900"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M89 25 L96 28 L91 34"
+            fill="none"
+            stroke="#ff9900"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </Link>
 
       <search className="header__searchWrapper">

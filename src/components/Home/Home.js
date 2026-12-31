@@ -17,7 +17,7 @@ const PRODUCT_ROWS = [
       title: 'Kenwood kMix Stand Mixer for Baking, Stylish Kitchen Mixer with K-beater, Dough Hook and Whisk, 5 Litre Glass Bowl',
       price: '249.00',
       rating: '5',
-      image: 'https://www.orientelectric.com/images/bgallery/KMX750RD-2.png',
+      image: 'https://dam.delonghi.com/902x902/assets/148401',
     },
   ],
   [
@@ -58,7 +58,7 @@ const PRODUCT_ROWS = [
       title: 'Fujifilm X-E3 Mirrorless Digital Camera w/ XF23mmF2 R WR Kit - Silver',
       price: '749.00',
       rating: '4',
-      image: 'https://download.fujifilm.co.jp/press/en/n170907_01/01.jpg',
+      image: '/images/mirrorless-camera.jpg',
     },
     {
       id: '112259',
@@ -74,7 +74,7 @@ const PRODUCT_ROWS = [
       title: 'Brooklyn Botany Brown Sugar Body Scrub - Face & Exfoliating Body Scrub, 10 oz',
       price: '15.75',
       rating: '5',
-      image: 'https://cdn.shopify.com/s/files/1/1647/3859/products/sugar_open_front_2_-_Copy_2048x.jpg?v=1548865195',
+      image: '/images/body-scrub.jpg',
     },
     {
       id: '112349',
@@ -101,8 +101,8 @@ const Home = () => {
 
   const filteredProducts = normalizedQuery
     ? ALL_PRODUCTS.filter((item) =>
-        item.title.toLowerCase().includes(normalizedQuery)
-      )
+      item.title.toLowerCase().includes(normalizedQuery)
+    )
     : null;
 
   return (
