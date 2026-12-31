@@ -18,3 +18,10 @@
   text-align: center;
 }
 
+.app__loading {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #565959;
+  font-size: 1rem;
+}
+

@@ -4,12 +4,14 @@ import SearchIcon from '@mui/icons-material/Search';
 import ShoppingBasketIcon from '@mui/icons-material/ShoppingBasket';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStateValue } from '../../State/StateProvider';
+import { getBasketCount } from '../../State/reducer';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../firebase';
 
 const Header = () => {
   const [{ basket, user, searchQuery }, dispatch] = useStateValue();
   const navigate = useNavigate();
+  const basketCount = getBasketCount(basket);
 
   const handleAuthentication = () => {
     if (user) {
@@ -135,12 +137,12 @@ const Header = () => {
         <Link
           to="/checkout"
           className="header__link header__basketLink"
-          aria-label={`Shopping basket with ${basket?.length || 0} items`}
+          aria-label={`Shopping basket with ${basketCount} items`}
         >
           <div className="header__optionBasket">
             <ShoppingBasketIcon />
             <span className="header__optionLine2 header__basketCount">
-              {basket?.length || 0}
+              {basketCount}
             </span>
           </div>
         </Link>

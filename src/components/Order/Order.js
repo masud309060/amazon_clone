@@ -44,6 +44,7 @@ const Order = ({ order }) => {
             image={item.image}
             price={item.price}
             rating={item.rating}
+            quantity={item.quantity || 1}
             hideButton
             key={`${item.id}-${i}`}
           />

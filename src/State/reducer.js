@@ -30,13 +30,48 @@ export const initialState = {
   }),
 };
 
+export const getBasketCount = (basket) =>
+  basket?.reduce((count, item) => count + (item.quantity || 1), 0) || 0;
+
 export const getBasketTotal = (basket) =>
-  basket?.reduce((amount, item) => +item.price + amount, 0) || 0;
+  basket?.reduce(
+    (amount, item) => Number(item.price) * (item.quantity || 1) + amount,
+    0
+  ) || 0;
 
 const reducer = (state, action) => {
   switch (action.type) {
     case 'ADD_TO_BASKET': {
-      const nextBasket = [...state.basket, action.item];
+      const addedQty = action.item.quantity || 1;
+      const existingIndex = state.basket.findIndex(
+        (item) => item.id === action.item.id
+      );
+
+      let nextBasket;
+      if (existingIndex >= 0) {
+        nextBasket = state.basket.map((item, idx) =>
+          idx === existingIndex
+            ? { ...item, quantity: (item.quantity || 1) + addedQty }
+            : item
+        );
+      } else {
+        nextBasket = [...state.basket, { ...action.item, quantity: addedQty }];
+      }
+
+      saveToStorage('amazon_clone_basket', nextBasket);
+      return {
+        ...state,
+        basket: nextBasket,
+      };
+    }
+
+    case 'UPDATE_QUANTITY': {
+      const nextBasket = state.basket
+        .map((item) =>
+          item.id === action.id ? { ...item, quantity: action.quantity } : item
+        )
+        .filter((item) => (item.quantity ?? 1) > 0);
+
       saveToStorage('amazon_clone_basket', nextBasket);
       return {
         ...state,

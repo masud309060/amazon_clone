@@ -8,7 +8,7 @@ import CheckoutProduct from '../CheckoutProduct/CheckoutProduct';
 import './Payment.css';
 import { NumericFormat } from 'react-number-format';
 import { CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
-import { getBasketTotal } from '../../State/reducer';
+import { getBasketCount, getBasketTotal } from '../../State/reducer';
 import axios from '../../axios';
 
 const CARD_ELEMENT_OPTIONS = {
@@ -54,6 +54,7 @@ const Payment = () => {
 
   const hasSavedAddress = Boolean(shippingAddress?.address && shippingAddress?.city);
   const basketTotal = getBasketTotal(basket);
+  const basketCount = getBasketCount(basket);
 
   useEffect(() => {
     const total = Math.round(basketTotal * 100);
@@ -193,7 +194,7 @@ const Payment = () => {
       <div className="payment__topBar">
         <div className="payment__topBarInner">
           <h1>
-            Checkout (<Link to="/checkout">{basket.length} {basket.length === 1 ? 'item' : 'items'}</Link>)
+            Checkout (<Link to="/checkout">{basketCount} {basketCount === 1 ? 'item' : 'items'}</Link>)
           </h1>
           <span className="payment__secureBadge">
             <LockOutlinedIcon fontSize="small" /> Secure checkout
@@ -398,6 +399,7 @@ const Payment = () => {
                         price={item.price}
                         rating={item.rating}
                         image={item.image}
+                        quantity={item.quantity || 1}
                         key={`${item.id}-${i}`}
                       />
                     ))}
@@ -445,7 +447,7 @@ const Payment = () => {
 
               <div className="payment__summaryRows">
                 <div className="payment__summaryRow">
-                  <span>Items ({basket.length}):</span>
+                  <span>Items ({basketCount}):</span>
                   <NumericFormat
                     value={basketTotal}
                     displayType="text"

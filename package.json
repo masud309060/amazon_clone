@@ -19,13 +19,18 @@
     "web-vitals": "latest"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "latest",
-    "vite": "latest"
+    "jsdom": "^29.1.1",
+    "vite": "latest",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "dev": "vite",
     "start": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   }
 }

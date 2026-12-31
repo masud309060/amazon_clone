@@ -2,13 +2,21 @@ import React from 'react';
 import { useStateValue } from '../../State/StateProvider';
 import './CheckoutProduct.css';
 
-function CheckoutProduct({ id, image, title, price, rating, hideButton }) {
+function CheckoutProduct({ id, image, title, price, rating, quantity = 1, hideButton }) {
   const [, dispatch] = useStateValue();
 
   const removeFromBasket = () => {
     dispatch({
       type: 'REMOVE_FROM_BASKET',
       id,
+    });
+  };
+
+  const updateQuantity = (nextQty) => {
+    dispatch({
+      type: 'UPDATE_QUANTITY',
+      id,
+      quantity: nextQty,
     });
   };
 
@@ -31,14 +39,38 @@ function CheckoutProduct({ id, image, title, price, rating, hideButton }) {
               </span>
             ))}
         </div>
-        {!hideButton && (
-          <button
-            type="button"
-            className="checkoutProduct__removeBtn"
-            onClick={removeFromBasket}
-          >
-            Remove from Basket
-          </button>
+
+        {hideButton ? (
+          <p className="checkoutProduct__qtyReadonly">Qty: {quantity}</p>
+        ) : (
+          <div className="checkoutProduct__actions">
+            <div className="checkoutProduct__qtyControls" aria-label="Quantity">
+              <button
+                type="button"
+                className="checkoutProduct__qtyBtn"
+                aria-label={`Decrease quantity of ${title}`}
+                onClick={() => updateQuantity(quantity - 1)}
+              >
+                -
+              </button>
+              <span className="checkoutProduct__qtyValue">{quantity}</span>
+              <button
+                type="button"
+                className="checkoutProduct__qtyBtn"
+                aria-label={`Increase quantity of ${title}`}
+                onClick={() => updateQuantity(quantity + 1)}
+              >
+                +
+              </button>
+            </div>
+            <button
+              type="button"
+              className="checkoutProduct__removeBtn"
+              onClick={removeFromBasket}
+            >
+              Remove from Basket
+            </button>
+          </div>
         )}
       </div>
     </div>

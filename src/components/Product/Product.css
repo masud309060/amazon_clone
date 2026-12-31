@@ -21,6 +21,25 @@
   margin-bottom: 1rem;
 }
 
+.product__category {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #007185;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+
+.product__titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product__titleLink:hover .product__title {
+  color: #c7511f;
+}
+
 .product__title {
   font-size: 0.95rem;
   line-height: 1.4;
@@ -37,6 +56,11 @@
 
 .product__rating {
   margin-top: 0.35rem;
+}
+
+.product__imageLink {
+  display: block;
+  width: 100%;
 }
 
 .product__image {
@@ -60,4 +84,14 @@
 
 .product__button:hover {
   background-color: #f7ca00;
+}
+
+.product__button--added {
+  background-color: #067d62;
+  border-color: #067d62;
+  color: #fff;
+}
+
+.product__button--added:hover {
+  background-color: #056852;
 }

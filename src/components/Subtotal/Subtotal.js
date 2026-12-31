@@ -2,12 +2,13 @@ import React from 'react';
 import './Subtotal.css';
 import { NumericFormat } from 'react-number-format';
 import { useStateValue } from '../../State/StateProvider';
-import { getBasketTotal } from '../../State/reducer';
+import { getBasketCount, getBasketTotal } from '../../State/reducer';
 import { useNavigate } from 'react-router-dom';
 
 const Subtotal = () => {
   const navigate = useNavigate();
   const [{ basket, user, isGift }, dispatch] = useStateValue();
+  const itemCount = getBasketCount(basket);
 
   const handleProceed = () => {
     if (user) {
@@ -23,7 +24,7 @@ const Subtotal = () => {
         renderText={(value) => (
           <>
             <p className="subtotal__text">
-              Subtotal ({basket?.length || 0} items): <strong>{value}</strong>
+              Subtotal ({itemCount} {itemCount === 1 ? 'item' : 'items'}): <strong>{value}</strong>
             </p>
             <label className="subtotal__gift">
               <input

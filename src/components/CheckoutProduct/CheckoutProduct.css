@@ -34,12 +34,57 @@
   margin-top: 0.35rem;
 }
 
+.checkoutProduct__qtyReadonly {
+  margin-top: 0.45rem;
+  font-size: 0.875rem;
+  color: #565959;
+  font-weight: 500;
+}
+
+.checkoutProduct__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.checkoutProduct__qtyControls {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d5d9d9;
+  border-radius: 20px;
+  background-color: #f0f2f2;
+  overflow: hidden;
+}
+
+.checkoutProduct__qtyBtn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: #0f1111;
+  cursor: pointer;
+}
+
+.checkoutProduct__qtyBtn:hover {
+  background-color: #e3e6e6;
+}
+
+.checkoutProduct__qtyValue {
+  min-width: 24px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .checkoutProduct__removeBtn {
   background: #ffd814;
   border: 1px solid #fcd200;
   border-radius: 20px;
   padding: 0.4rem 1rem;
-  margin-top: 0.75rem;
   color: #0f1111;
   font-weight: 500;
   cursor: pointer;
