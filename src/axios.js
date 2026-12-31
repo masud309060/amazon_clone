@@ -1,8 +1,9 @@
-import axios from 'axios'
+import axios from 'axios';
+import env from './config/env';
 
-// axios.create([config]) 
+// axios.create([config])
 const instance = axios.create({
-  baseURL: 'http://localhost:5000' 
+  baseURL: env.apiBaseUrl,
 });
 
 export default instance;

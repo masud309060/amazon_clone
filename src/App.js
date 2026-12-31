@@ -13,8 +13,9 @@ import Payment from "./components/Payment/Payment";
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import Orders from "./components/Orders/Orders";
+import env from "./config/env";
 
-const stripePromise = loadStripe('pk_test_51HZypyFHPqyfRp1fbDtjgiAQsB8fJ5ocEWr48F33HUuuUR2mUmTGvBZjL4bplTkTYxkloah761FhkhmmUCYzTKTC00gLEgYqU6');
+const stripePromise = loadStripe(env.stripePublishableKey);
 
 function App() {
   const [, dispatch] = useStateValue();
