@@ -4,8 +4,8 @@
   justify-content: space-between;
   align-items: center;
   background-color: #fff;
-  padding: 1.25rem;
-  border-radius: 6px;
+  padding: 1.15rem 1.25rem 1.25rem;
+  border-radius: 8px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   min-width: 0;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -13,22 +13,57 @@
 
 .product:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
-.product__info {
+.product__topBar {
   width: 100%;
-  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .product__category {
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #007185;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  margin-bottom: 0.25rem;
+}
+
+.product__wishBtn {
+  background: transparent;
+  border: 1px solid #d5d9d9;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  color: #565959;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.product__wishBtn:hover {
+  border-color: #c7511f;
+  color: #c7511f;
+}
+
+.product__wishBtn--active {
+  color: #d93025;
+  border-color: #f3b7b3;
+  background-color: #fff5f5;
+}
+
+.product__info {
+  width: 100%;
+  margin-bottom: 0.85rem;
 }
 
 .product__titleLink {
@@ -68,16 +103,31 @@
   width: 100%;
   object-fit: contain;
   margin-bottom: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.product:hover .product__image {
+  transform: scale(1.03);
+}
+
+.product__actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .product__button {
   background-color: #ffd814;
   border: 1px solid #fcd200;
   border-radius: 20px;
-  padding: 0.5rem 1.25rem;
+  padding: 0.48rem 1.1rem;
   min-height: 36px;
   color: #0f1111;
-  font-weight: 500;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -94,4 +144,21 @@
 
 .product__button--added:hover {
   background-color: #056852;
+}
+
+.product__quickViewBtn {
+  background-color: #f0f2f2;
+  border: 1px solid #d5d9d9;
+  border-radius: 20px;
+  padding: 0.48rem 0.9rem;
+  min-height: 36px;
+  color: #0f1111;
+  font: inherit;
+  font-size: 0.825rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.product__quickViewBtn:hover {
+  background-color: #e3e6e6;
 }

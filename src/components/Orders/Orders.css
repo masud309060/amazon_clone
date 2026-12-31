@@ -1,12 +1,30 @@
 .orders {
-  background-color: #eaeded;
-  padding: 1.5rem 1rem 3rem;
-  min-height: 60dvh;
+  background-color: #f3f3f3;
+  padding: 1.5rem 1.25rem 3rem;
+  min-height: 65dvh;
 }
 
 .orders__container {
-  max-width: 1000px;
+  max-width: 1040px;
   margin-inline: auto;
+}
+
+.orders__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: #565959;
+  margin-bottom: 0.75rem;
+}
+
+.orders__breadcrumb a {
+  color: #007185;
+  text-decoration: none;
+}
+
+.orders__breadcrumb a:hover {
+  text-decoration: underline;
 }
 
 .orders__confirmation {
@@ -18,7 +36,7 @@
   background-color: #f0faf6;
   border: 1px solid #067d62;
   border-left: 5px solid #067d62;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 1rem 1.25rem;
   margin-bottom: 1.25rem;
   color: #0f1111;
@@ -34,36 +52,73 @@
   background: transparent;
   border: 1px solid #067d62;
   color: #067d62;
-  border-radius: 4px;
-  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  padding: 0.3rem 0.75rem;
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
 }
 
-.orders__container > h1 {
+.orders__headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.orders__headerRow > h1 {
   font-size: 1.75rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
+  font-weight: 500;
   color: #0f1111;
+}
+
+.orders__countBadge {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #565959;
+  background-color: #fff;
+  border: 1px solid #d5d9d9;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+}
+
+.orders__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .orders__empty {
   background-color: #fff;
-  padding: 2rem;
+  padding: 2.25rem 1.5rem;
   border-radius: 8px;
   border: 1px solid #d5d9d9;
   color: #565959;
+  text-align: center;
 }
 
-.orders__link {
+.orders__error {
+  background-color: #fff5f5;
+  padding: 1.25rem;
+  border-radius: 8px;
+  border: 1px solid #d93025;
+  color: #b3261e;
+}
+
+.orders__ctaBtn {
   display: inline-block;
-  margin-top: 0.75rem;
-  color: #007185;
-  font-weight: 500;
+  margin-top: 1rem;
+  padding: 0.5rem 1.25rem;
+  background-color: #ffd814;
+  border: 1px solid #fcd200;
+  border-radius: 20px;
+  color: #0f1111;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.orders__link:hover {
-  text-decoration: underline;
+.orders__ctaBtn:hover {
+  background-color: #f7ca00;
 }

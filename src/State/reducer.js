@@ -17,6 +17,7 @@ const saveToStorage = (key, value) => {
 
 export const initialState = {
   basket: loadFromStorage('amazon_clone_basket', []),
+  wishlist: loadFromStorage('amazon_clone_wishlist', []),
   user: null,
   searchQuery: '',
   isGift: false,
@@ -130,6 +131,18 @@ const reducer = (state, action) => {
         ...state,
         shippingAddress: action.address,
       };
+
+    case 'TOGGLE_WISHLIST': {
+      const exists = state.wishlist.includes(action.id);
+      const nextWishlist = exists
+        ? state.wishlist.filter((itemId) => itemId !== action.id)
+        : [...state.wishlist, action.id];
+      saveToStorage('amazon_clone_wishlist', nextWishlist);
+      return {
+        ...state,
+        wishlist: nextWishlist,
+      };
+    }
 
     default:
       return state;

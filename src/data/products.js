@@ -120,7 +120,79 @@ export const PRODUCTS = [
     description:
       'Precision German-made optical glass UV filter with 16-layer Multi-Resistant Coating to reduce reflections and protect your lens.',
   },
+  {
+    id: '112401',
+    row: 5,
+    category: 'Electronics',
+    title: 'Sony WH-1000XM5 Style Wireless Noise-Canceling Over-Ear Headphones - Matte Black',
+    price: '348.00',
+    rating: '5',
+    image: '/images/wireless-headphones.jpg',
+    description:
+      'Industry-leading multi-microphone active noise cancellation, 30-hour battery life, multipoint Bluetooth pairing, and ultra-soft memory foam earcups.',
+  },
+  {
+    id: '112402',
+    row: 5,
+    category: 'Electronics',
+    title: 'Keychron Pro 75% RGB Mechanical Gaming Keyboard - Brushed Aluminum Frame, Tactile Switches',
+    price: '129.99',
+    rating: '5',
+    image: '/images/mechanical-keyboard.jpg',
+    description:
+      'Compact 75% layout mechanical keyboard with hot-swappable tactile switches, per-key RGB backlighting, and CNC aluminum frame.',
+  },
+  {
+    id: '112403',
+    row: 5,
+    category: 'Home & Kitchen',
+    title: 'Barista Pro Stainless Steel Espresso Machine with Commercial Steam Wand & Pressure Gauge',
+    price: '499.00',
+    rating: '5',
+    image: '/images/espresso-machine.jpg',
+    description:
+      '15-bar Italian pump espresso maker with PID temperature control, integrated pressure gauge, 58mm portafilter, and microfoam steam wand.',
+  },
+  {
+    id: '112404',
+    row: 6,
+    category: 'Fashion & Sports',
+    title: 'AeroStride Breathable Knit Running Sneakers - White & Navy Lightweight Cushioned Trainers',
+    price: '89.50',
+    rating: '4',
+    image: '/images/running-shoes.jpg',
+    description:
+      'Lightweight engineered knit upper with responsive dual-density foam midsole and high-traction rubber outsole for road running and daily wear.',
+  },
+  {
+    id: '112405',
+    row: 6,
+    category: 'Books',
+    title: 'Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones (Hardcover)',
+    price: '16.99',
+    rating: '5',
+    image: '/images/atomic-habits-book.jpg',
+    description:
+      'James Clear distills the most fundamental information about habit formation so you can accomplish more by focusing on less.',
+  },
+  {
+    id: '112406',
+    row: 6,
+    category: 'Home & Kitchen',
+    title: 'ErgoMesh Pro High-Back Office Chair with Dynamic Lumbar Support & 4D Armrests',
+    price: '289.00',
+    rating: '4',
+    image: '/images/ergonomic-chair.jpg',
+    description:
+      'Breathable mesh backrest, adaptive lumbar support, synchro-tilt tension lock, and smooth-rolling caster base built for all-day comfort.',
+  },
 ];
 
-export const CATEGORIES = ['All', 'Electronics', 'Books', 'Home & Kitchen', 'Personal Care'];
-
+export const CATEGORIES = [
+  'All',
+  'Electronics',
+  'Home & Kitchen',
+  'Books',
+  'Personal Care',
+  'Fashion & Sports',
+];
