@@ -1,12 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import { useStateValue } from '../../State/StateProvider';
 import CheckoutProduct from '../CheckoutProduct/CheckoutProduct';
 import './Payment.css';
-import { NumericFormat } from "react-number-format";
+import { NumericFormat } from 'react-number-format';
 import { CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { getBasketTotal } from '../../State/reducer';
 import axios from '../../axios';
+
+const CARD_ELEMENT_OPTIONS = {
+  style: {
+    base: {
+      fontSize: '16px',
+      color: '#0f1111',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      '::placeholder': {
+        color: '#6b7280',
+      },
+    },
+    invalid: {
+      color: '#b3261e',
+      iconColor: '#b3261e',
+    },
+  },
+};
 
 const Payment = () => {
   const navigate = useNavigate();
@@ -32,8 +52,11 @@ const Payment = () => {
   );
   const [addressSavedMsg, setAddressSavedMsg] = useState('');
 
+  const hasSavedAddress = Boolean(shippingAddress?.address && shippingAddress?.city);
+  const basketTotal = getBasketTotal(basket);
+
   useEffect(() => {
-    const total = Math.round(getBasketTotal(basket) * 100);
+    const total = Math.round(basketTotal * 100);
     if (!basket.length || total <= 0) {
       setClientSecret('');
       return;
@@ -52,7 +75,7 @@ const Payment = () => {
     };
 
     getClientSecret();
-  }, [basket]);
+  }, [basket, basketTotal]);
 
   const handleAddressSave = (e) => {
     e.preventDefault();
@@ -74,7 +97,7 @@ const Payment = () => {
       },
     });
     setEditingAddress(false);
-    setAddressSavedMsg('Delivery address updated.');
+    setAddressSavedMsg('Delivery address saved.');
   };
 
   const handleSubmit = async (event) => {
@@ -83,7 +106,7 @@ const Payment = () => {
       navigate('/login', { state: { from: '/payment' } });
       return;
     }
-    if (!shippingAddress?.address || !shippingAddress?.city) {
+    if (!hasSavedAddress) {
       setEditingAddress(true);
       setError('Please save your delivery address before placing the order.');
       return;
@@ -122,7 +145,7 @@ const Payment = () => {
     };
 
     axios({
-      url: "/order/details",
+      url: '/order/details',
       method: 'post',
       data: orderDetails,
     })
@@ -153,241 +176,331 @@ const Payment = () => {
 
   const handleChange = (event) => {
     setDisabled(event.empty);
-    setError(event.error ? event.error.message : "");
+    setError(event.error ? event.error.message : '');
   };
+
+  const isBuyDisabled =
+    processing ||
+    disabled ||
+    succeeded ||
+    !clientSecret ||
+    !user ||
+    !hasSavedAddress ||
+    basket.length === 0;
 
   return (
     <div className="payment">
-      <div className="payment__container">
-        <h1>
-          Checkout (<Link to="/checkout">{basket.length} items</Link>)
-        </h1>
+      <div className="payment__topBar">
+        <div className="payment__topBarInner">
+          <h1>
+            Checkout (<Link to="/checkout">{basket.length} {basket.length === 1 ? 'item' : 'items'}</Link>)
+          </h1>
+          <span className="payment__secureBadge">
+            <LockOutlinedIcon fontSize="small" /> Secure checkout
+          </span>
+        </div>
+      </div>
 
+      <div className="payment__container">
         {!user && (
           <div className="payment__authNotice" role="status">
             Please <Link to="/login" state={{ from: '/payment' }}>sign in</Link> to complete your order.
           </div>
         )}
 
-        <section className="payment__section">
-          <div className="payment__title">
-            <h2>Delivery Address</h2>
-          </div>
-          <div className="payment__address">
-            {editingAddress ? (
-              <form className="payment__addressForm" onSubmit={handleAddressSave}>
-                <div className="payment__field">
-                  <label htmlFor="ship-name">Full name</label>
-                  <input
-                    id="ship-name"
-                    type="text"
-                    autoComplete="name"
-                    placeholder="Recipient name"
-                    value={addressDraft.fullName}
-                    onChange={(e) =>
-                      setAddressDraft({ ...addressDraft, fullName: e.target.value })
-                    }
-                  />
+        <div className="payment__layout">
+          <div className="payment__steps">
+            {/* Step 1: Delivery Address */}
+            <section className="payment__card">
+              <div className="payment__cardHeader">
+                <div className="payment__stepTitle">
+                  <span className="payment__stepBadge">1</span>
+                  <h2>Delivery Address</h2>
                 </div>
-                <div className="payment__field">
-                  <label htmlFor="ship-address">Street address *</label>
-                  <input
-                    id="ship-address"
-                    type="text"
-                    autoComplete="street-address"
-                    required
-                    value={addressDraft.address}
-                    onChange={(e) =>
-                      setAddressDraft({ ...addressDraft, address: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="payment__fieldRow">
-                  <div className="payment__field">
-                    <label htmlFor="ship-city">City *</label>
-                    <input
-                      id="ship-city"
-                      type="text"
-                      autoComplete="address-level2"
-                      required
-                      value={addressDraft.city}
-                      onChange={(e) =>
-                        setAddressDraft({ ...addressDraft, city: e.target.value })
-                      }
-                    />
-                  </div>
-                  <div className="payment__field">
-                    <label htmlFor="ship-postal">Postal code</label>
-                    <input
-                      id="ship-postal"
-                      type="text"
-                      autoComplete="postal-code"
-                      value={addressDraft.postalCode}
-                      onChange={(e) =>
-                        setAddressDraft({ ...addressDraft, postalCode: e.target.value })
-                      }
-                    />
-                  </div>
-                </div>
-                <div className="payment__fieldRow">
-                  <div className="payment__field">
-                    <label htmlFor="ship-country">Country</label>
-                    <input
-                      id="ship-country"
-                      type="text"
-                      autoComplete="country-name"
-                      value={addressDraft.country}
-                      onChange={(e) =>
-                        setAddressDraft({ ...addressDraft, country: e.target.value })
-                      }
-                    />
-                  </div>
-                  <div className="payment__field">
-                    <label htmlFor="ship-phone">Phone</label>
-                    <input
-                      id="ship-phone"
-                      type="tel"
-                      autoComplete="tel"
-                      value={addressDraft.phone}
-                      onChange={(e) =>
-                        setAddressDraft({ ...addressDraft, phone: e.target.value })
-                      }
-                    />
-                  </div>
-                </div>
-                <div className="payment__addressActions">
-                  <button type="submit" className="payment__saveAddressBtn">
-                    Use this address
-                  </button>
-                  {shippingAddress?.address && (
+                <span
+                  className={`payment__statusPill ${
+                    hasSavedAddress ? 'payment__statusPill--ok' : 'payment__statusPill--warn'
+                  }`}
+                >
+                  {hasSavedAddress ? '✓ Saved' : 'Required'}
+                </span>
+              </div>
+
+              <div className="payment__cardBody">
+                {editingAddress ? (
+                  <form className="payment__addressForm" onSubmit={handleAddressSave}>
+                    <div className="payment__field">
+                      <label htmlFor="ship-name">Full name</label>
+                      <input
+                        id="ship-name"
+                        type="text"
+                        autoComplete="name"
+                        placeholder="Recipient full name"
+                        value={addressDraft.fullName}
+                        onChange={(e) =>
+                          setAddressDraft({ ...addressDraft, fullName: e.target.value })
+                        }
+                      />
+                    </div>
+
+                    <div className="payment__field">
+                      <label htmlFor="ship-address">Street address *</label>
+                      <input
+                        id="ship-address"
+                        type="text"
+                        autoComplete="street-address"
+                        placeholder="House no, road, apartment, etc."
+                        required
+                        value={addressDraft.address}
+                        onChange={(e) =>
+                          setAddressDraft({ ...addressDraft, address: e.target.value })
+                        }
+                      />
+                    </div>
+
+                    <div className="payment__fieldRow">
+                      <div className="payment__field">
+                        <label htmlFor="ship-city">City *</label>
+                        <input
+                          id="ship-city"
+                          type="text"
+                          autoComplete="address-level2"
+                          placeholder="City"
+                          required
+                          value={addressDraft.city}
+                          onChange={(e) =>
+                            setAddressDraft({ ...addressDraft, city: e.target.value })
+                          }
+                        />
+                      </div>
+                      <div className="payment__field">
+                        <label htmlFor="ship-postal">Postal code</label>
+                        <input
+                          id="ship-postal"
+                          type="text"
+                          autoComplete="postal-code"
+                          placeholder="ZIP / Postal code"
+                          value={addressDraft.postalCode}
+                          onChange={(e) =>
+                            setAddressDraft({ ...addressDraft, postalCode: e.target.value })
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div className="payment__fieldRow">
+                      <div className="payment__field">
+                        <label htmlFor="ship-country">Country</label>
+                        <input
+                          id="ship-country"
+                          type="text"
+                          autoComplete="country-name"
+                          placeholder="Country"
+                          value={addressDraft.country}
+                          onChange={(e) =>
+                            setAddressDraft({ ...addressDraft, country: e.target.value })
+                          }
+                        />
+                      </div>
+                      <div className="payment__field">
+                        <label htmlFor="ship-phone">Phone number</label>
+                        <input
+                          id="ship-phone"
+                          type="tel"
+                          autoComplete="tel"
+                          placeholder="Contact number"
+                          value={addressDraft.phone}
+                          onChange={(e) =>
+                            setAddressDraft({ ...addressDraft, phone: e.target.value })
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div className="payment__addressActions">
+                      <button type="submit" className="payment__saveAddressBtn">
+                        Use this address
+                      </button>
+                      {hasSavedAddress && (
+                        <button
+                          type="button"
+                          className="payment__cancelAddressBtn"
+                          onClick={() => {
+                            setAddressDraft(shippingAddress);
+                            setEditingAddress(false);
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </form>
+                ) : (
+                  <div className="payment__addressSummary">
+                    <div className="payment__addressDetails">
+                      {shippingAddress?.fullName && (
+                        <p className="payment__addressName">{shippingAddress.fullName}</p>
+                      )}
+                      <p>{shippingAddress?.address}</p>
+                      <p>
+                        {[shippingAddress?.city, shippingAddress?.postalCode]
+                          .filter(Boolean)
+                          .join(' - ')}
+                        {shippingAddress?.country ? `, ${shippingAddress.country}` : ''}
+                      </p>
+                      {shippingAddress?.phone && <p>Phone: {shippingAddress.phone}</p>}
+                      <p className="payment__addressEmail">{user?.email || 'Guest'}</p>
+                      {addressSavedMsg && (
+                        <p className="payment__addressSaved" role="status">
+                          {addressSavedMsg}
+                        </p>
+                      )}
+                    </div>
                     <button
                       type="button"
-                      className="payment__cancelAddressBtn"
+                      className="payment__editAddressBtn"
                       onClick={() => {
+                        setAddressSavedMsg('');
                         setAddressDraft(shippingAddress);
-                        setEditingAddress(false);
+                        setEditingAddress(true);
                       }}
                     >
-                      Cancel
+                      Change
                     </button>
-                  )}
-                </div>
-              </form>
-            ) : (
-              <div className="payment__addressSummary">
-                <div>
-                  {shippingAddress?.fullName && (
-                    <p><strong>{shippingAddress.fullName}</strong></p>
-                  )}
-                  <p>{user?.email || 'Guest'}</p>
-                  <p>{shippingAddress?.address}</p>
-                  <p>
-                    {[shippingAddress?.city, shippingAddress?.postalCode]
-                      .filter(Boolean)
-                      .join(' - ')}
-                    {shippingAddress?.country ? `, ${shippingAddress.country}` : ''}
-                  </p>
-                  {shippingAddress?.phone && <p>Phone: {shippingAddress.phone}</p>}
-                  {addressSavedMsg && (
-                    <p className="payment__addressSaved" role="status">
-                      {addressSavedMsg}
-                    </p>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  className="payment__editAddressBtn"
-                  onClick={() => {
-                    setAddressSavedMsg('');
-                    setAddressDraft(shippingAddress);
-                    setEditingAddress(true);
-                  }}
-                >
-                  Change address
-                </button>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        </section>
+            </section>
 
-        <section className="payment__section">
-          <div className="payment__title">
-            <h2>Review items and delivery</h2>
-          </div>
-          <div className="payment__items">
-            {basket.length === 0 ? (
-              <p>
-                Your basket is empty. <Link to="/">Go back to shopping</Link>.
-              </p>
-            ) : (
-              basket.map((item, i) => (
-                <CheckoutProduct
-                  id={item.id}
-                  title={item.title}
-                  price={item.price}
-                  rating={item.rating}
-                  image={item.image}
-                  key={`${item.id}-${i}`}
-                />
-              ))
-            )}
-          </div>
-        </section>
-
-        <section className="payment__section">
-          <div className="payment__title">
-            <h2>Payment Method</h2>
-          </div>
-          <div className="payment__details">
-            <form onSubmit={handleSubmit}>
-              <div className="payment__cardBox">
-                <CardElement onChange={handleChange} />
+            {/* Step 2: Review Items */}
+            <section className="payment__card">
+              <div className="payment__cardHeader">
+                <div className="payment__stepTitle">
+                  <span className="payment__stepBadge">2</span>
+                  <h2>Review items and delivery</h2>
+                </div>
+                <span className="payment__shippingTag">
+                  <LocalShippingOutlinedIcon fontSize="small" /> Free delivery
+                </span>
               </div>
 
-              <div className="payment__currencyContainer">
-                <NumericFormat
-                  renderText={(value) => (
-                    <h3>
-                      Order Total: <strong>{value}</strong>
-                    </h3>
-                  )}
-                  decimalScale={2}
-                  fixedDecimalScale={true}
-                  value={getBasketTotal(basket)}
-                  displayType="text"
-                  thousandSeparator={true}
-                  prefix="$"
-                />
-                <button
-                  type="submit"
-                  className="payment__buyButton"
-                  disabled={
-                    processing ||
-                    disabled ||
-                    succeeded ||
-                    !clientSecret ||
-                    !user ||
-                    !shippingAddress?.address ||
-                    !shippingAddress?.city
-                  }
-                >
-                  {processing ? "Processing..." : "Buy Now"}
-                </button>
-                {(!shippingAddress?.address || !shippingAddress?.city) && (
-                  <p className="payment__addressHint">
-                    Save your delivery address above to enable payment.
+              <div className="payment__cardBody">
+                {basket.length === 0 ? (
+                  <p className="payment__emptyText">
+                    Your basket is empty. <Link to="/">Go back to shopping</Link>.
                   </p>
+                ) : (
+                  <div className="payment__items">
+                    {basket.map((item, i) => (
+                      <CheckoutProduct
+                        id={item.id}
+                        title={item.title}
+                        price={item.price}
+                        rating={item.rating}
+                        image={item.image}
+                        key={`${item.id}-${i}`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+
+            {/* Step 3: Payment Method */}
+            <section className="payment__card">
+              <div className="payment__cardHeader">
+                <div className="payment__stepTitle">
+                  <span className="payment__stepBadge">3</span>
+                  <h2>Payment Method</h2>
+                </div>
+                <span className="payment__cardBrandTag">
+                  <CreditCardOutlinedIcon fontSize="small" /> Card (Stripe)
+                </span>
+              </div>
+
+              <div className="payment__cardBody">
+                <form id="payment-form" onSubmit={handleSubmit}>
+                  <label className="payment__cardLabel">Card details</label>
+                  <div className="payment__cardBox">
+                    <CardElement options={CARD_ELEMENT_OPTIONS} onChange={handleChange} />
+                  </div>
+                  <p className="payment__cardHint">
+                    Encrypted &amp; processed securely by Stripe.
+                  </p>
+
+                  {error && (
+                    <div className="payment__error" role="alert">
+                      {error}
+                    </div>
+                  )}
+                </form>
+              </div>
+            </section>
+          </div>
+
+          {/* Right Sidebar: Order Summary */}
+          <aside className="payment__summary" aria-label="Order summary">
+            <div className="payment__summaryCard">
+              <h2>Order Summary</h2>
+
+              <div className="payment__summaryRows">
+                <div className="payment__summaryRow">
+                  <span>Items ({basket.length}):</span>
+                  <NumericFormat
+                    value={basketTotal}
+                    displayType="text"
+                    thousandSeparator={true}
+                    decimalScale={2}
+                    fixedDecimalScale={true}
+                    prefix="$"
+                  />
+                </div>
+                <div className="payment__summaryRow">
+                  <span>Shipping &amp; handling:</span>
+                  <span className="payment__freeText">$0.00</span>
+                </div>
+                {isGift && (
+                  <div className="payment__summaryRow">
+                    <span>Gift option:</span>
+                    <span>Included</span>
+                  </div>
                 )}
               </div>
 
-              {error && (
-                <div className="payment__error" role="alert">
-                  {error}
-                </div>
+              <div className="payment__summaryTotal">
+                <span>Order total:</span>
+                <NumericFormat
+                  value={basketTotal}
+                  displayType="text"
+                  thousandSeparator={true}
+                  decimalScale={2}
+                  fixedDecimalScale={true}
+                  prefix="$"
+                />
+              </div>
+
+              <button
+                type="submit"
+                form="payment-form"
+                className="payment__buyButton"
+                disabled={isBuyDisabled}
+              >
+                <LockOutlinedIcon fontSize="small" />
+                <span>{processing ? 'Processing...' : 'Place your order'}</span>
+              </button>
+
+              {!hasSavedAddress && (
+                <p className="payment__addressHint">
+                  Save your delivery address in Step 1 to continue.
+                </p>
               )}
-            </form>
-          </div>
-        </section>
+
+              <p className="payment__terms">
+                By placing your order, you agree to Amazon Clone&apos;s privacy notice and conditions of use.
+              </p>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   );
