@@ -17,7 +17,7 @@ const PRODUCT_ROWS = [
       title: 'Kenwood kMix Stand Mixer for Baking, Stylish Kitchen Mixer with K-beater, Dough Hook and Whisk, 5 Litre Glass Bowl',
       price: '249.00',
       rating: '5',
-      image: 'https://dam.delonghi.com/902x902/assets/148401',
+      image: '/images/stand-mixer.jpg',
     },
   ],
   [
