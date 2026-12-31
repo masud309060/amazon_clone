@@ -4,6 +4,27 @@ import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "fire
 import { auth } from "../../firebase";
 import "./Login.css";
 
+const getAuthErrorMessage = (error) => {
+  switch (error?.code) {
+    case "auth/invalid-email":
+      return "Please enter a valid email address (e.g. name@example.com).";
+    case "auth/missing-password":
+      return "Please enter your password.";
+    case "auth/weak-password":
+      return "Password should be at least 6 characters.";
+    case "auth/email-already-in-use":
+      return "An account with this email already exists. Try signing in instead.";
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return "Incorrect email or password.";
+    case "auth/too-many-requests":
+      return "Too many failed attempts. Please wait a moment and try again.";
+    default:
+      return error?.message || "Authentication failed. Please try again.";
+  }
+};
+
 const Login = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -11,35 +32,52 @@ const Login = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const validateInputs = () => {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMessage("Please enter a valid email address (e.g. name@example.com).");
+      return null;
+    }
+    if (!password || password.length < 6) {
+      setErrorMessage("Please enter a password (at least 6 characters).");
+      return null;
+    }
+    return trimmedEmail;
+  };
+
   const signIn = (e) => {
     e.preventDefault();
     setErrorMessage("");
-    setLoading(true);
+    const trimmedEmail = validateInputs();
+    if (!trimmedEmail) return;
 
-    signInWithEmailAndPassword(auth, email, password)
+    setLoading(true);
+    signInWithEmailAndPassword(auth, trimmedEmail, password)
       .then((userCredential) => {
         if (userCredential) {
           navigate('/');
         }
       })
       .catch((error) => {
-        setErrorMessage(error.message);
+        setErrorMessage(getAuthErrorMessage(error));
       })
       .finally(() => setLoading(false));
   };
 
   const register = () => {
     setErrorMessage("");
-    setLoading(true);
+    const trimmedEmail = validateInputs();
+    if (!trimmedEmail) return;
 
-    createUserWithEmailAndPassword(auth, email, password)
+    setLoading(true);
+    createUserWithEmailAndPassword(auth, trimmedEmail, password)
       .then((authUser) => {
         if (authUser) {
           navigate('/');
         }
       })
       .catch((error) => {
-        setErrorMessage(error.message);
+        setErrorMessage(getAuthErrorMessage(error));
       })
       .finally(() => setLoading(false));
   };
