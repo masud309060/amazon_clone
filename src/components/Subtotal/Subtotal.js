@@ -7,7 +7,15 @@ import { useNavigate } from 'react-router-dom';
 
 const Subtotal = () => {
   const navigate = useNavigate();
-  const [{ basket, user }] = useStateValue();
+  const [{ basket, user, isGift }, dispatch] = useStateValue();
+
+  const handleProceed = () => {
+    if (user) {
+      navigate('/payment');
+    } else {
+      navigate('/login', { state: { from: '/payment' } });
+    }
+  };
 
   return (
     <div className="subtotal">
@@ -18,7 +26,14 @@ const Subtotal = () => {
               Subtotal ({basket?.length || 0} items): <strong>{value}</strong>
             </p>
             <label className="subtotal__gift">
-              <input type="checkbox" /> This order contains a gift
+              <input
+                type="checkbox"
+                checked={Boolean(isGift)}
+                onChange={(e) =>
+                  dispatch({ type: 'SET_GIFT', isGift: e.target.checked })
+                }
+              />{' '}
+              This order contains a gift
             </label>
           </>
         )}
@@ -32,7 +47,7 @@ const Subtotal = () => {
       <button
         type="button"
         disabled={!basket?.length}
-        onClick={() => navigate(user ? '/payment' : '/login')}
+        onClick={handleProceed}
       >
         Proceed to Checkout
       </button>

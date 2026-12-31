@@ -6,7 +6,7 @@ import Subtotal from '../Subtotal/Subtotal';
 import './Checkout.css';
 
 const Checkout = () => {
-  const [{ basket, user }] = useStateValue();
+  const [{ basket, user }, dispatch] = useStateValue();
 
   return (
     <div className="checkout">
@@ -18,7 +18,18 @@ const Checkout = () => {
         />
         <div className="checkout__header">
           <p className="checkout__user">Hello, {user ? user.email : 'Guest'}</p>
-          <h1 className="checkout__title">Your Shopping Basket</h1>
+          <div className="checkout__titleRow">
+            <h1 className="checkout__title">Your Shopping Basket</h1>
+            {basket.length > 0 && (
+              <button
+                type="button"
+                className="checkout__clearBtn"
+                onClick={() => dispatch({ type: 'EMPTY_BASKET' })}
+              >
+                Clear basket
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="checkout__product">

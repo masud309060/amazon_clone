@@ -11,6 +11,8 @@ const Order = ({ order }) => {
       : order.created
     : null;
 
+  const shipping = order?.shippingAddress;
+
   return (
     <article className="order">
       <div className="order__userInfo">
@@ -18,6 +20,16 @@ const Order = ({ order }) => {
           <h2>Order</h2>
           <p>{createdMs ? new Date(createdMs).toLocaleString() : 'N/A'}</p>
         </div>
+        {shipping?.address && (
+          <div className="order__shipping">
+            <h2>Ship To</h2>
+            <p>
+              {[shipping.fullName, shipping.address, shipping.city, shipping.postalCode]
+                .filter(Boolean)
+                .join(', ')}
+            </p>
+          </div>
+        )}
         <div className="order__id">
           <h2>Payment ID</h2>
           <p>{order.paymentIntentId}</p>
@@ -39,6 +51,7 @@ const Order = ({ order }) => {
       </div>
 
       <div className="order__total">
+        {order?.isGift && <span className="order__giftBadge">Gift Order</span>}
         <NumericFormat
           renderText={(value) => (
             <h3>

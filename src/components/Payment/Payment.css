@@ -22,6 +22,20 @@
   text-decoration: none;
 }
 
+.payment__authNotice {
+  margin: 1rem 1.25rem 0;
+  padding: 0.75rem 1rem;
+  background-color: #fff8e1;
+  border: 1px solid #f0c14b;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.payment__authNotice a {
+  color: #007185;
+  font-weight: 600;
+}
+
 .payment__section {
   display: flex;
   gap: 1.5rem;
@@ -43,6 +57,99 @@
 .payment__details {
   flex: 1;
   min-width: 0;
+}
+
+.payment__addressSummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.payment__addressSaved {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #067d62;
+  font-weight: 500;
+}
+
+.payment__editAddressBtn {
+  background: #f0f2f2;
+  border: 1px solid #d5d9d9;
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.payment__editAddressBtn:hover {
+  background: #e3e6e6;
+}
+
+.payment__addressForm {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.payment__fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.payment__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.payment__field > label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.payment__field > input {
+  min-height: 36px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #888c8c;
+  border-radius: 4px;
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+.payment__addressActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.payment__saveAddressBtn {
+  background: #ffd814;
+  border: 1px solid #fcd200;
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.payment__saveAddressBtn:hover {
+  background: #f7ca00;
+}
+
+.payment__cancelAddressBtn {
+  background: #f0f2f2;
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
 }
 
 .payment__cardBox {
@@ -87,6 +194,11 @@
   font-size: 0.875rem;
 }
 
+.payment__addressHint {
+  font-size: 0.85rem;
+  color: #565959;
+}
+
 @media (max-width: 720px) {
   .payment__section {
     flex-direction: column;
@@ -95,5 +207,9 @@
 
   .payment__title {
     flex: none;
+  }
+
+  .payment__fieldRow {
+    grid-template-columns: 1fr;
   }
 }

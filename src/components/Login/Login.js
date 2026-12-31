@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../firebase";
 import "./Login.css";
@@ -27,6 +27,8 @@ const getAuthErrorMessage = (error) => {
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from || '/';
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -55,7 +57,7 @@ const Login = () => {
     signInWithEmailAndPassword(auth, trimmedEmail, password)
       .then((userCredential) => {
         if (userCredential) {
-          navigate('/');
+          navigate(redirectTo, { replace: true });
         }
       })
       .catch((error) => {
@@ -73,7 +75,7 @@ const Login = () => {
     createUserWithEmailAndPassword(auth, trimmedEmail, password)
       .then((authUser) => {
         if (authUser) {
-          navigate('/');
+          navigate(redirectTo, { replace: true });
         }
       })
       .catch((error) => {

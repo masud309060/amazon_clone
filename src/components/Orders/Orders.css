@@ -9,6 +9,38 @@
   margin-inline: auto;
 }
 
+.orders__confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: #f0faf6;
+  border: 1px solid #067d62;
+  border-left: 5px solid #067d62;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  color: #0f1111;
+}
+
+.orders__confirmation h2 {
+  font-size: 1.15rem;
+  color: #067d62;
+  margin-bottom: 0.25rem;
+}
+
+.orders__dismissBtn {
+  background: transparent;
+  border: 1px solid #067d62;
+  color: #067d62;
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
 .orders__container > h1 {
   font-size: 1.75rem;
   font-weight: 600;

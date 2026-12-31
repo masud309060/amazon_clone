@@ -37,9 +37,32 @@
   margin-bottom: 0.25rem;
 }
 
+.checkout__titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
 .checkout__title {
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.checkout__clearBtn {
+  background: transparent;
+  border: 0;
+  color: #007185;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+.checkout__clearBtn:hover {
+  text-decoration: underline;
 }
 
 .checkout__empty {
