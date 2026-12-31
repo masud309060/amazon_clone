@@ -1,37 +1,46 @@
-import React, { useEffect, useState } from "react"
-import './Orders.css'
-import axios from '../../axios'
-import Footer from "../Footer/Footer";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import './Orders.css';
+import axios from '../../axios';
 import Order from "../Order/Order";
 import { useStateValue } from "../../State/StateProvider";
 
-
 const Orders = () => {
-  const [{user}, dispatch] = useStateValue()
-  const [orderData, setOrderData] = useState([])
-  console.log(orderData)
+  const [{ user }] = useStateValue();
+  const [orderData, setOrderData] = useState([]);
 
   useEffect(() => {
-    if(user){
-      axios.get(`/order/details?email=${user.email}`)
-      .then(res => setOrderData(res.data))
-      .catch(err => console.error(err))
+    if (user?.email) {
+      axios
+        .get(`/order/details?email=${encodeURIComponent(user.email)}`)
+        .then((res) => setOrderData(res.data || []))
+        .catch((err) => console.error(err));
     }
-  },[user]) 
+  }, [user]);
 
-  // const date = orderData?.created;
-  // const d = new Date(date);
-  // const ds = d.toLocaleString();
-    
   return (
     <div className="orders">
-      <h1>Your {orderData.length > 1? "Orders": "Order"} Card: </h1>
+      <div className="orders__container">
+        <h1>Your {orderData.length > 1 ? "Orders" : "Order"}</h1>
 
-      {
-        orderData && orderData.map((order, i) => <Order order={order} key={i} />)
-      }
-
-      <Footer /> 
+        {!user ? (
+          <div className="orders__empty">
+            <p>Please sign in to view your order history.</p>
+            <Link to="/login" className="orders__link">
+              Sign in
+            </Link>
+          </div>
+        ) : orderData.length === 0 ? (
+          <div className="orders__empty">
+            <p>You have not placed any orders yet.</p>
+            <Link to="/" className="orders__link">
+              Start shopping
+            </Link>
+          </div>
+        ) : (
+          orderData.map((order, i) => <Order order={order} key={order._id || i} />)
+        )}
+      </div>
     </div>
   );
 };

@@ -1,12 +1,37 @@
 .orders {
-  background-color: white;
-  height: 100%;
+  background-color: #eaeded;
+  padding: 1.5rem 1rem 3rem;
+  min-height: 60dvh;
 }
 
-.orders > h1 {
-  font-size: 36px;
-  background-color: #ddd;
-  padding: 10px;
-  text-align: center;
-  color: #222;
+.orders__container {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.orders__container > h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #0f1111;
+}
+
+.orders__empty {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid #d5d9d9;
+  color: #565959;
+}
+
+.orders__link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #007185;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.orders__link:hover {
+  text-decoration: underline;
 }

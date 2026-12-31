@@ -1,7 +1,7 @@
 import "./App.css";
 import Header from "./components/Header/Header";
 import Home from "./components/Home/Home";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import Checkout from "./components/Checkout/Checkout";
 import Login from "./components/Login/Login";
 import { useStateValue } from "./State/StateProvider";
@@ -15,40 +15,58 @@ import { loadStripe } from '@stripe/stripe-js';
 import Orders from "./components/Orders/Orders";
 import env from "./config/env";
 
-const stripePromise = loadStripe(env.stripePublishableKey);
+const stripePromise = env.stripePublishableKey
+  ? loadStripe(env.stripePublishableKey)
+  : null;
 
-function App() {
+const ROUTE_TITLES = {
+  "/": "Amazon Clone — Online Shopping",
+  "/login": "Sign In | Amazon Clone",
+  "/checkout": "Shopping Basket | Amazon Clone",
+  "/payment": "Checkout & Payment | Amazon Clone",
+  "/orders": "Your Orders | Amazon Clone",
+};
+
+function AppShell() {
+  const location = useLocation();
   const [, dispatch] = useStateValue();
 
   useEffect(() => {
+    document.title = ROUTE_TITLES[location.pathname] || "Amazon Clone — Online Shopping";
+  }, [location.pathname]);
+
+  useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (authUser) => {
-      if (authUser) {
-        dispatch({
-          type: 'SET_USER',
-          user: authUser
-        });
-      } else {
-        dispatch({
-          type: 'SET_USER',
-          user: null
-        });
-      }
+      dispatch({
+        type: 'SET_USER',
+        user: authUser || null,
+      });
     });
 
     return () => unsubscribe();
   }, [dispatch]);
 
   return (
-    <Router>
+    <div className="app" id="top">
       <Routes>
-        <Route path="/login" element={<Login />} />
+        <Route
+          path="/login"
+          element={
+            <main id="main-content" tabIndex={-1}>
+              <Login />
+            </main>
+          }
+        />
 
         <Route
           path="/orders"
           element={
             <>
               <Header />
-              <Orders />
+              <main id="main-content" className="app__main" tabIndex={-1}>
+                <Orders />
+              </main>
+              <Footer />
             </>
           }
         />
@@ -58,7 +76,9 @@ function App() {
           element={
             <>
               <Header />
-              <Checkout />
+              <main id="main-content" className="app__main" tabIndex={-1}>
+                <Checkout />
+              </main>
               <Footer />
             </>
           }
@@ -69,9 +89,17 @@ function App() {
           element={
             <>
               <Header />
-              <Elements stripe={stripePromise}>
-                <Payment />
-              </Elements>
+              <main id="main-content" className="app__main" tabIndex={-1}>
+                {stripePromise ? (
+                  <Elements stripe={stripePromise}>
+                    <Payment />
+                  </Elements>
+                ) : (
+                  <div className="app__notice">
+                    Stripe publishable key is not configured in <code>.env</code>.
+                  </div>
+                )}
+              </main>
             </>
           }
         />
@@ -81,12 +109,22 @@ function App() {
           element={
             <>
               <Header />
-              <Home />
+              <main id="main-content" className="app__main" tabIndex={-1}>
+                <Home />
+              </main>
               <Footer />
             </>
           }
         />
       </Routes>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppShell />
     </Router>
   );
 }

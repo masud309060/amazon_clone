@@ -1,26 +1,99 @@
 .payment {
-  background-color: white;
+  background-color: #fff;
+  padding-bottom: 2rem;
 }
+
+.payment__container {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
 .payment__container > h1 {
   text-align: center;
-  font-weight: 400;
-  padding: 10px;
-  background-color: lightgrey;
-  border-bottom: 1px solid gray;
+  font-size: 1.5rem;
+  font-weight: 500;
+  padding: 0.85rem 1rem;
+  background-color: #eaeded;
+  border-bottom: 1px solid #d5d9d9;
 }
+
 .payment__container > h1 > a {
+  color: #007185;
   text-decoration: none;
 }
 
 .payment__section {
   display: flex;
-  padding: 20px;
-  margin: 0 20px;
-  border-bottom: 1px solid lightgray;
+  gap: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid #eaeded;
 }
+
 .payment__title {
-  flex: 0.2;
+  flex: 0 0 220px;
 }
-.payment__address, .payment__items, .payment__details {
-  flex: 0.8;
+
+.payment__title > h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.payment__address,
+.payment__items,
+.payment__details {
+  flex: 1;
+  min-width: 0;
+}
+
+.payment__cardBox {
+  max-width: 420px;
+  padding: 0.75rem;
+  border: 1px solid #888c8c;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.payment__currencyContainer {
+  margin-top: 1rem;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.payment__buyButton {
+  background: #ffd814;
+  border: 1px solid #fcd200;
+  border-radius: 8px;
+  min-height: 38px;
+  font: inherit;
+  font-weight: 600;
+  color: #0f1111;
+  cursor: pointer;
+}
+
+.payment__buyButton:hover:not(:disabled) {
+  background: #f7ca00;
+}
+
+.payment__buyButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.payment__error {
+  margin-top: 0.75rem;
+  color: #b3261e;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 720px) {
+  .payment__section {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .payment__title {
+    flex: none;
+  }
 }

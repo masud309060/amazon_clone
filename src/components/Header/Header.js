@@ -1,72 +1,121 @@
 import React from 'react';
-import './Header.css'
+import './Header.css';
 import SearchIcon from '@mui/icons-material/Search';
 import ShoppingBasketIcon from '@mui/icons-material/ShoppingBasket';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useStateValue } from '../../State/StateProvider';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../firebase';
 
 const Header = () => {
-  const [state] = useStateValue();
+  const [{ basket, user, searchQuery }, dispatch] = useStateValue();
+  const navigate = useNavigate();
 
   const handleAuthentication = () => {
-    if (state.user) {
-      signOut(auth)
+    if (user) {
+      signOut(auth);
     }
-  }
+  };
+
+  const handleSearchChange = (e) => {
+    dispatch({
+      type: 'SET_SEARCH_QUERY',
+      query: e.target.value,
+    });
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    navigate('/');
+  };
 
   return (
-    <div className="header" id="header">
-      <Link to="/">
-        <img className="header__logo" src="https://www.mabaya.com/wp-content/uploads/2019/10/amazon_PNG25.png" alt="amozon-logo"/>
+    <header className="header">
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to main content
+      </a>
+
+      <Link to="/" className="header__logoLink" aria-label="Amazon Clone Home">
+        <img
+          className="header__logo"
+          src="https://www.mabaya.com/wp-content/uploads/2019/10/amazon_PNG25.png"
+          alt="Amazon"
+        />
       </Link>
 
-      <div className="header__search">
-        <input className="header__searchInput" type="text"/>
-        <SearchIcon className="header__searchIcon"></SearchIcon>
-      </div>
+      <search className="header__searchWrapper">
+        <form className="header__search" onSubmit={handleSearchSubmit}>
+          <label htmlFor="header-search-input" className="visually-hidden">
+            Search products
+          </label>
+          <input
+            id="header-search-input"
+            className="header__searchInput"
+            type="search"
+            placeholder="Search products..."
+            value={searchQuery}
+            onChange={handleSearchChange}
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+          />
+          <button
+            type="submit"
+            className="header__searchButton"
+            aria-label="Search"
+          >
+            <SearchIcon className="header__searchIcon" />
+          </button>
+        </form>
+      </search>
 
-      <div className="header__nav">
-        <Link to={!state.user ? "/login" : "/"}>
-          <div className="header__option">
+      <nav className="header__nav" aria-label="Primary">
+        {user ? (
+          <button
+            type="button"
+            onClick={handleAuthentication}
+            className="header__option header__optionButton"
+          >
             <span className="header__optionLine1">
-              Hello, {!state?.user ? 'Guest': state.user?.email} 
+              Hello, {user.email}
             </span>
-            <span onClick={handleAuthentication} className="header__optionLine2">
-              { state.user? "Sign out": "Sign in"}
-            </span>
+            <span className="header__optionLine2">Sign out</span>
+          </button>
+        ) : (
+          <Link to="/login" className="header__link">
+            <div className="header__option">
+              <span className="header__optionLine1">Hello, Guest</span>
+              <span className="header__optionLine2">Sign in</span>
+            </div>
+          </Link>
+        )}
+
+        <Link to="/orders" className="header__link">
+          <div className="header__option">
+            <span className="header__optionLine1">Returns</span>
+            <span className="header__optionLine2">&amp; Orders</span>
           </div>
         </Link>
 
-        <Link to="/orders">
-          <div className="header__option">
-            <span className="header__optionLine1">
-              Returns, 
-            </span>
-            <span className="header__optionLine2">
-              & Orders 
-            </span>
-          </div>
-        </Link>
-
-        <div className="header__option">
-          <span className="header__optionLine1">
-            Your, 
-          </span>
-          <span className="header__optionLine2">
-            Prime 
-          </span>
+        <div className="header__option header__option--prime">
+          <span className="header__optionLine1">Your</span>
+          <span className="header__optionLine2">Prime</span>
         </div>
 
-        <Link to="/checkout">
+        <Link
+          to="/checkout"
+          className="header__link header__basketLink"
+          aria-label={`Shopping basket with ${basket?.length || 0} items`}
+        >
           <div className="header__optionBasket">
-            <ShoppingBasketIcon /> 
-            <span className="header__optionLine2 header__basketCount">{state.basket?.length}</span>
+            <ShoppingBasketIcon />
+            <span className="header__optionLine2 header__basketCount">
+              {basket?.length || 0}
+            </span>
           </div>
         </Link>
-      </div>
-    </div>
+      </nav>
+    </header>
   );
 };
 

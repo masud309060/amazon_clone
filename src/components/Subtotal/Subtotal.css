@@ -2,30 +2,43 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100px;
-  width: 300px;
+  gap: 0.75rem;
+  min-height: 120px;
+  width: 100%;
   background-color: #f3f3f3;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  padding: 20px;
-  margin-left: 20px;
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  padding: 1.25rem;
 }
+
+.subtotal__text {
+  font-size: 1.05rem;
+}
+
 .subtotal__gift {
   display: flex;
   align-items: center;
-}
-.subtotal__gift > input {
-  margin-right: 5px;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  cursor: pointer;
 }
 
 .subtotal > button {
-  background-color: #f0c15b;
-  border-radius: 2px;
+  background-color: #ffd814;
+  border: 1px solid #fcd200;
+  border-radius: 20px;
   width: 100%;
-  height: 30px;
-  border: 1px solid;
-  margin-top: 10px;
-  border-color: #a88734 #9c7e31;
-  color: #111;
+  min-height: 38px;
+  color: #0f1111;
+  font-weight: 500;
   cursor: pointer;
+}
+
+.subtotal > button:hover:not(:disabled) {
+  background-color: #f7ca00;
+}
+
+.subtotal > button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }

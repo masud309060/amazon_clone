@@ -1,46 +1,48 @@
 import Rating from '@mui/material/Rating';
 import React from 'react';
 import { useStateValue } from '../../State/StateProvider';
-import './Product.css'
+import './Product.css';
 
-const Product = ({id, title, price,rating,image}) => {
-
-  const [{basket}, dispatch] = useStateValue()
+const Product = ({ id, title, price, rating, image }) => {
+  const [, dispatch] = useStateValue();
 
   const addToBasket = () => {
-    // dispatch the item into data layer 
     dispatch({
       type: 'ADD_TO_BASKET',
       item: {
-        id: id,
-        title: title,
-        price: price,
-        rating: rating,
-        image: image
-      }
-    })
-  }
+        id,
+        title,
+        price,
+        rating,
+        image,
+      },
+    });
+  };
 
   return (
-    <div className="product">
+    <article className="product">
       <div className="product__info">
-        <p>{title}</p>
-        <div className="product__price">
+        <p className="product__title">{title}</p>
+        <p className="product__price">
           <small>$</small>
           <strong>{price}</strong>
-        </div>
+        </p>
         <div className="product__rating">
-        <Rating
-          name="simple-controlled"
-          value={+rating}
-        />
+          <Rating
+            name={`rating-${id}`}
+            value={+rating}
+            readOnly
+            size="small"
+          />
         </div>
       </div>
 
-        <img src={image} alt=""/>
+      <img className="product__image" src={image} alt={title} loading="lazy" />
 
-        <button onClick={addToBasket} className="product__button">Add to Basket</button>
-    </div>
+      <button type="button" onClick={addToBasket} className="product__button">
+        Add to Basket
+      </button>
+    </article>
   );
 };
 
