@@ -37,35 +37,35 @@ const Header = () => {
         Skip to main content
       </a>
 
-      <Link to="/" className="header__logoLink" aria-label="Amazon Clone Home">
+      <Link to="/" className="header__logoLink" aria-label="Ama Shop Online Home">
         <svg
           className="header__logo"
-          viewBox="0 0 120 38"
-          width="100"
+          viewBox="0 0 132 38"
+          width="116"
           height="32"
           role="img"
-          aria-label="Amazon"
+          aria-label="Ama Shop Online"
         >
           <text
-            x="6"
+            x="4"
             y="24"
             fill="#ffffff"
             fontFamily="Arial, Helvetica, sans-serif"
-            fontSize="24"
+            fontSize="22"
             fontWeight="700"
-            letterSpacing="-0.5"
+            letterSpacing="-0.4"
           >
-            amazon
+            Ama Shop
           </text>
           <path
-            d="M16 29 C38 37, 72 37, 94 28"
+            d="M14 29 C40 37, 82 37, 108 28"
             fill="none"
             stroke="#ff9900"
             strokeWidth="2.8"
             strokeLinecap="round"
           />
           <path
-            d="M89 25 L96 28 L91 34"
+            d="M103 25 L110 28 L105 34"
             fill="none"
             stroke="#ff9900"
             strokeWidth="2.6"

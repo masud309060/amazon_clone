@@ -86,12 +86,42 @@ const Login = () => {
 
   return (
     <div className="login">
-      <Link to="/" aria-label="Return to Amazon Clone home">
-        <img
-          src="https://pngimg.com/uploads/amazon/amazon_PNG6.png"
-          alt="Amazon"
+      <Link to="/" aria-label="Return to Ama Shop Online home" className="login__logoLink">
+        <svg
           className="login__logo"
-        />
+          viewBox="0 0 160 44"
+          width="150"
+          height="40"
+          role="img"
+          aria-label="Ama Shop Online"
+        >
+          <text
+            x="8"
+            y="27"
+            fill="#131921"
+            fontFamily="Arial, Helvetica, sans-serif"
+            fontSize="26"
+            fontWeight="700"
+            letterSpacing="-0.5"
+          >
+            Ama Shop
+          </text>
+          <path
+            d="M18 33 C48 41, 102 41, 134 32"
+            fill="none"
+            stroke="#ff9900"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <path
+            d="M128 29 L136 32 L130 38"
+            fill="none"
+            stroke="#ff9900"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </Link>
       <div className="login__container">
         <h1>Sign-in</h1>
@@ -142,7 +172,7 @@ const Login = () => {
         </form>
 
         <p>
-          By signing-in you agree to the AMAZON FAKE CLONE Conditions of Use &amp;
+          By signing-in you agree to the Ama Shop Online Conditions of Use &amp;
           Sale. Please see our Privacy Notice, Cookies Notice and Interest-Based
           Ads Notice.
         </p>
@@ -153,7 +183,7 @@ const Login = () => {
           className="login__registerButton"
           onClick={register}
         >
-          Create your AMAZON account
+          Create your Ama Shop Online account
         </button>
       </div>
     </div>

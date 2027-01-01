@@ -22,11 +22,11 @@ const stripePromise = env.stripePublishableKey
   : null;
 
 const ROUTE_TITLES = {
-  "/": "Amazon Clone — Online Shopping",
-  "/login": "Sign In | Amazon Clone",
-  "/checkout": "Shopping Basket | Amazon Clone",
-  "/payment": "Checkout & Payment | Amazon Clone",
-  "/orders": "Your Orders | Amazon Clone",
+  "/": "Ama Shop Online",
+  "/login": "Sign In | Ama Shop Online",
+  "/checkout": "Shopping Basket | Ama Shop Online",
+  "/payment": "Checkout & Payment | Ama Shop Online",
+  "/orders": "Your Orders | Ama Shop Online",
 };
 
 function PageFallback() {
@@ -43,9 +43,9 @@ function AppShell() {
 
   useEffect(() => {
     if (location.pathname.startsWith("/product/")) {
-      document.title = "Product Details | Amazon Clone";
+      document.title = "Product Details | Ama Shop Online";
     } else {
-      document.title = ROUTE_TITLES[location.pathname] || "Amazon Clone — Online Shopping";
+      document.title = ROUTE_TITLES[location.pathname] || "Ama Shop Online";
     }
   }, [location.pathname]);
 

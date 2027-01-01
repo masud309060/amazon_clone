@@ -498,7 +498,7 @@ const Payment = () => {
               )}
 
               <p className="payment__terms">
-                By placing your order, you agree to Amazon Clone&apos;s privacy notice and conditions of use.
+                By placing your order, you agree to Ama Shop Online&apos;s privacy notice and conditions of use.
               </p>
             </div>
           </aside>
