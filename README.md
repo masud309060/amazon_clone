@@ -1,31 +1,65 @@
-<img src="https://pngimg.com/uploads/amazon/amazon_PNG6.png" alt="amazon_logo" height="100"/>
+# Ama Shop Online
 
-## Amazon Clone (Intro Projects) 
-The Amazon-Clone website is like a mini amazon full-stack website. Where simple user Authentication with firebase sign in and sign out system. Awesome home page with some demo products. User add products in home page and remove products in checkout page if he/she wants and also a payment system with STRIPE payment method. When user buy then their order information with Payment Id and created time show in the orders section. 
+**Ama Shop Online** is a full-stack e-commerce web application built with React 19, Vite, Material UI, Firebase Authentication, Stripe Checkout, Express 5, and MongoDB.
 
-[Live Website](https://clone-a6531.web.app/)
+- **Live Website:** https://shop-store-masud.web.app/
 
-### `Project Specifications`
-- Awesome and fresh looking landing home page.
-- Add product to basket for shoping. 
-- After add product in the basket then click the top basket icon and go to the checkout page.  
-- Checkout page, you can remove product one by one and can see your total amount of products price. 
-- Before click the proceed to checkout button user must be sign in otherwise user will face a sign in page then access to the payment system.  
-- A demo Stripe payment method apply here which will give a payment Id if user succesfully payment done.  
-- Users will see their own order in order page.  
-- If user not sign out the website automated identify and user no need to sign in again. 
+## Features
 
-### `Frontend Technology` 
-- React-JS  
-- Custom CSS3 
-- JSX 
-- React Routing 
-- Currency Formatter
-- Firebase deploy 
+- **Interactive Storefront:** Hero promotion carousel, 17-product catalog, category filter pills, rating/saved filters, price & rating sorting, live search, and Quick-View modal.
+- **Product Details (`/product/:id`):** Dedicated product view with description, rating, quantity selector, **Add to Basket**, and **Buy Now**.
+- **Shopping Basket & Checkout (`/checkout`):** Grouped cart items with `-` / `+` quantity controls, gift option toggle, clear-basket action, and `localStorage` persistence.
+- **Authentication (`/login`):** Firebase Email/Password sign-in and registration with input validation and checkout redirect support.
+- **Delivery Address & Stripe Payment (`/payment`):** Two-column checkout with editable delivery address, Stripe `CardElement` payment processing, and order summary sidebar.
+- **Order History (`/orders`):** Post-payment confirmation banner, order cards with placed date, total, shipping address, payment ID, and **Buy it again** actions.
+- **Performance & Testing:** Route-level code splitting (`React.lazy` + `Suspense`) and automated Vitest + React Testing Library suite.
 
-### `Backend Technology`
-- Node-JS 
-- Express-JS 
-- MongoDB 
-- Firebase Authentication (email `sign in & sign out`) 
-- `Stripe` for payment 
+## Tech Stack
+
+### Frontend (`amazon_clone`)
+- React 19 & Vite 8
+- React Router v7
+- Material UI (`@mui/material`, `@mui/icons-material`)
+- Firebase Authentication (v13 modular SDK)
+- Stripe (`@stripe/react-stripe-js`, `@stripe/stripe-js`)
+- `react-number-format` & Axios
+- Vitest & React Testing Library
+
+### Backend (`amazon_clone_server`)
+- Node.js & Express 5
+- MongoDB Driver 8
+- Stripe Node SDK
+- `cors` & `dotenv`
+- `node --test` & Supertest
+
+## Getting Started
+
+### 1. Environment Variables
+Copy `.env.example` to `.env` in `amazon_clone/` and fill in your values:
+
+```env
+VITE_API_BASE_URL=http://localhost:5000
+VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...
+VITE_FIREBASE_API_KEY=...
+VITE_FIREBASE_AUTH_DOMAIN=...
+VITE_FIREBASE_PROJECT_ID=...
+VITE_FIREBASE_STORAGE_BUCKET=...
+VITE_FIREBASE_MESSAGING_SENDER_ID=...
+VITE_FIREBASE_APP_ID=...
+VITE_FIREBASE_MEASUREMENT_ID=...
+```
+
+### 2. Install & Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+### 3. Build, Test & Deploy
+
+```bash
+npm test
+npm run build
+firebase deploy --only hosting
+```
